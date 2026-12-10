@@ -137,4 +137,6 @@ def finish(fig, filename):
     if matplotlib.get_backend().lower() not in NON_INTERACTIVE:
         print('Close the picture window to continue.')
         plt.show()
+    else:
+        print('This computer can\'t open a picture window here. Open that file to see it.')
     plt.close(fig)
