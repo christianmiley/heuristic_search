@@ -1,0 +1,17 @@
+# Instructor-only files (solutions, design notes). Never commit this folder.
+instructor/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local tooling
+.claude/
