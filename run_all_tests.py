@@ -134,6 +134,9 @@ def main(argv=None):
         pause('\nPress Enter for the subway rider: ')
         activity('THE SUBWAY RIDER (h = 0)',
                  lambda: race.run_subway_rider(city, greedy.greedy_best_first, a_star, prompt=ask))
+        pause('\nPress Enter for Broadway: ')
+        from demonstrations import broadway
+        activity('BROADWAY', lambda: broadway.run_broadway(city, a_star, prompt=ask))
         print('\nLab session complete. Bring your predictions and results to your teacher.')
         return 0
     except Finish:

@@ -85,6 +85,9 @@ if __name__ == "__main__":
     if result is None:
         raise SystemExit("a_star returned None. Write it first (see its docstring).")
     path, explored = result
+    if path is None:
+        raise SystemExit(f"No route found after exploring {len(explored)} intersections, "
+                         "but this map has one. Check your search.")
     print("blocks walked:", len(path) - 1)           # blocks walked: 13
     print("intersections explored:", len(explored))  # intersections explored: 25
     print("first steps:", path[:4])

@@ -85,7 +85,7 @@ def picture(rows, path, explored):
             elif spot in seen:
                 marks.append(_paint('o', '96'))
             else:
-                marks.append(symbol)
+                marks.append('\\' if symbol == 'B' else symbol)  # B: Broadway
         lines.append(' '.join(marks))
     return lines
 
