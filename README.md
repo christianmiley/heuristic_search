@@ -2,17 +2,13 @@
 
 ## Getting Started
 
-You need Python 3.8 or newer and `matplotlib` (for the charts and map pictures).
+You need Python 3.8 or newer. There's nothing else to install.
 
 ```
-py -m venv .venv
-source .venv/Scripts/activate
-python -m pip install --upgrade pip
-python -m pip install matplotlib
 python run_all_tests.py
 ```
 
-On Windows, if `python` isn't found, try `py` instead. On Pickcode, open `run_all_tests.py` and press Run. Everything you need is already installed there.
+On Windows, if `python` isn't found, try `py` instead. On Pickcode, open `run_all_tests.py` and press Run.
 
 ---
 
@@ -113,7 +109,7 @@ Then the **Cycle 2 investigation**:
 
 1. **Three-way race:** greedy, Dijkstra, and A\* on the same neighborhoods.
 2. **The subway rider:** what do greedy and A\* turn into when the heuristic is always 0?
-3. **Broadway:** a diagonal street appears. Is the New Yorker's block count still a safe guess?
+3. **Broadway (coming soon):** a diagonal street appears. Is the New Yorker's block count still a safe guess?
 
 There are no automatic grades for your predictions. Bring them, and the evidence, to your teacher.
 
@@ -138,4 +134,4 @@ Test results look like this:
 - ❌ failed: shows what was expected and what your code gave
 - 💥 error: your code crashed; the message says where
 
-If you get stuck, the `scaffolds/` folder has versions of each file with more of the structure filled in.
+If you get stuck, the `scaffolds/` folder has versions of `city_map.py` and `greedy.py` with more of the structure filled in. Copy the parts you need into your own file: the tests only check the files in the main folder.
