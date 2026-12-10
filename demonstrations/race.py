@@ -5,6 +5,7 @@ Pictures are plain text so they work in any console. Colors are optional.
 import heapq
 import os
 
+from . import pictures
 from .neighborhoods import NEIGHBORHOODS
 
 USE_COLOR = 'NO_COLOR' not in os.environ
@@ -131,8 +132,12 @@ def run_race(city, greedy_best_first, a_star=None, *, prompt):
         print(_paint(f'\n── {name} ──', '96'))
         side_by_side(rows, runs)
         table.append((name, runs))
-        prompt('Press Enter for the next neighborhood: ' if name != list(NEIGHBORHOODS)[-1]
-               else 'Press Enter for the results table: ')
+        titled = [(f'{title}: {blocks(path)} blocks, {len(explored)} explored', path, explored)
+                  for title, path, explored in runs]
+        pictures.offer(prompt, 'Press Enter for the next neighborhood: ' if name != list(NEIGHBORHOODS)[-1]
+                       else 'Press Enter for the results table: ',
+                       lambda: pictures.show_runs(graph, rows, start, goal, titled, name,
+                                                  f'race {len(runs)} {name}'))
     print('\n' + LEGEND + '\n')
     titles = [title for title, _, _ in table[0][1]]
     print(f"{'Neighborhood':<18}" + ''.join(f'{t + " blocks":>16}{t + " explored":>18}' for t in titles))

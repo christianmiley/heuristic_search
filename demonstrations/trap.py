@@ -2,6 +2,7 @@
 import importlib
 import sys
 
+from . import pictures
 from .race import dijkstra, side_by_side, LEGEND
 
 TARGET = 1.5
@@ -25,7 +26,7 @@ def problems_with(rows):
     return None
 
 
-def check_trap(city, greedy_best_first, rows):
+def check_trap(city, greedy_best_first, rows, prompt=None):
     """Print the result for one map. Returns True if the tourist is trapped."""
     problem = problems_with(rows)
     if problem:
@@ -53,6 +54,12 @@ def check_trap(city, greedy_best_first, rows):
         print(f'{label} The {who}{extra} walks {walked} blocks; the shortest route is {best}: {ratio:.2f}x')
     if not trapped:
         print(f'   Goal: at least {TARGET}x. What would tempt the tourist down the wrong street?')
+    if prompt is not None and pictures.available():
+        runs = [(f'Tourist: {len(tourist[0]) - 1} blocks', *tourist),
+                (f'Shortest: {best} blocks', shortest, [])]
+        pictures.offer(prompt, 'Press Enter to go on',
+                       lambda: pictures.show_runs(graph, rows, start, goal, runs, 'Trap the Tourist',
+                                                  'trap the tourist'))
     return trapped
 
 
@@ -71,6 +78,6 @@ def run_trap(city, greedy_best_first, *, prompt):
             print(f'💥 trap_the_tourist.py could not load: {type(exc).__name__}: {exc}')
             continue
         print()
-        if check_trap(city, greedy_best_first, rows):
+        if check_trap(city, greedy_best_first, rows, prompt):
             print('🎉 Tourist trapped! Explain to your teacher why your map fools greedy.')
             return True

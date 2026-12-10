@@ -7,6 +7,7 @@ runs) to the next intersection, and one diagonal block costs sqrt(2).
 import heapq
 import math
 
+from . import pictures
 from .race import dijkstra, picture, side_by_side, _paint
 
 DIAGONAL = math.sqrt(2)
@@ -115,6 +116,12 @@ def guesses(city, graph, start, goal):
           f"{len(real)} intersections. The pigeon: {too_high['pigeon']}.")
 
 
+def draw(graph, rows, start, goal, runs, name):
+    titled = [(f'{title}: cost {route_cost(graph, path):.2f}, {len(explored)} explored', path, explored)
+              for title, path, explored in runs]
+    return lambda: pictures.show_runs(graph, rows, start, goal, titled, name, name)
+
+
 def race(city, a_star, graph, start, goal, rows):
     runs = [('A* New Yorker', *a_star(graph, start, goal, city.manhattan)),
             ('A* pigeon', *a_star(graph, start, goal, city.euclidean)),
@@ -164,9 +171,8 @@ def run_broadway(city, a_star, *, prompt):
     print('\nA* promises the cheapest route. Predict: using the New Yorker\'s too-high')
     print('guesses, will A* still find it? Using the pigeon\'s? Which explores less?')
     prompt('Write down your predictions, then press Enter: ')
-    race(city, a_star, graph, start, goal, rows)
-
-    prompt('\nPress Enter for the street fair: ')
+    runs = race(city, a_star, graph, start, goal, rows)
+    pictures.offer(prompt, '\nPress Enter for the street fair: ', draw(graph, rows, start, goal, runs, name))
     print(_paint(f'\n── {fair_name} ──', '96'))
     print('A street fair has closed the cross streets, so you can only get onto Broadway')
     print('at its two ends.')
@@ -176,6 +182,8 @@ def run_broadway(city, a_star, *, prompt):
     prompt('Press Enter to race: ')
     runs = race(city, a_star, fair_graph, fair_start, fair_goal, fair_rows)
     why(city, fair_graph, fair_start, fair_goal, runs)
+    pictures.offer(prompt, '\nPress Enter to go on: ',
+                   draw(fair_graph, fair_rows, fair_start, fair_goal, runs, fair_name))
 
     print('\nA guess that is never too high is called ADMISSIBLE. A* is guaranteed to find')
     print('the cheapest route only when its heuristic is admissible.')

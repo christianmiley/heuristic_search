@@ -15,3 +15,6 @@ Thumbs.db
 
 # Local tooling
 .claude/
+
+# Map pictures saved by the investigations
+pictures/

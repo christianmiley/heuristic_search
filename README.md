@@ -2,10 +2,16 @@
 
 ## Getting Started
 
-You need Python 3.8 or newer. There's nothing else to install.
+You need Python 3.8 or newer. That's all the lab needs:
 
 ```
 python run_all_tests.py
+```
+
+Optional: install `matplotlib` to see the investigations' maps as pictures (type **p** at their prompts). Pictures are also saved in a `pictures/` folder.
+
+```
+python -m pip install matplotlib
 ```
 
 On Windows, if `python` isn't found, try `py` instead. On Pickcode, open `run_all_tests.py` and press Run.
