@@ -942,35 +942,56 @@ def cause(result):
 
 
 def show(title, results):
+    """One line for the group. While it is unfinished, one line per function under it
+    (✅ done, ❌ needs work, ⬜ not written), so finished work never disappears from view.
+    Failures are listed under their own function."""
     passed = sum(r.status == 'PASS' for r in results)
     ok = passed == len(results)
     print(paint(f"{'✅' if ok else '❌'} {title}: {passed}/{len(results)} passed", 'green' if ok else 'red'))
-    todo = {}
+    if ok:
+        return ok
+    by_function = {}  # in test order, which follows the task list in the student's file
     for r in results:
-        if r.status == 'TODO':
-            todo[r.group] = todo.get(r.group, 0) + 1
-    for group, count in todo.items():
+        by_function.setdefault(r.group, []).append(r)
+    one_function = len(by_function) == 1  # the group line already says it all
+    state = {'shown': 0, 'causes': set()}
+    for group, rs in by_function.items():
         name = 'MapGraph.__init__' if group == 'MapGraph()' else group
-        print(paint(f'   ⬜ {name}: not written yet ({count} test{"s" if count > 1 else ""} waiting)', 'dim'))
-    shown, causes = 0, set()
+        count = len(rs)
+        done = sum(r.status == 'PASS' for r in rs)
+        if all(r.status == 'TODO' for r in rs):
+            print(paint(f'   ⬜ {name}: not written yet ({count} test{"s" if count > 1 else ""} waiting)', 'dim'))
+            continue
+        if one_function:
+            show_failures(rs, state, indent='   ')
+        elif done == count:
+            given = ' (already written for you)' if group == 'MapGraph()' else ''
+            print(paint(f'   ✅ {name}: {done}/{count} passed{given}', 'green'))
+        else:
+            print(paint(f'   ❌ {name}: {done}/{count} passed', 'red'))
+            show_failures(rs, state, indent='      ')
+    return ok
+
+
+def show_failures(results, state, indent):
+    """Print failed cases; repeats of one cause, and anything past SHOW_IN_FULL, get one line."""
     for r in results:
         if r.status in ('PASS', 'TODO'):
             continue
         icon, color = ('💥', 'yellow') if r.status == 'ERROR' else ('❌', 'red')
         reason = cause(r)
-        if reason and reason in causes:
-            print(paint(f'   {icon} {r.name}', color) + paint('  (same problem as above)', 'dim'))
+        if reason and reason in state['causes']:
+            print(paint(f'{indent}{icon} {r.name}', color) + paint('  (same problem as above)', 'dim'))
             continue
-        if shown >= SHOW_IN_FULL:
-            print(paint(f'   {icon} {r.name}', color) + paint('  (fix the ones above first)', 'dim'))
+        if state['shown'] >= SHOW_IN_FULL:
+            print(paint(f'{indent}{icon} {r.name}', color) + paint('  (fix the ones above first)', 'dim'))
             continue
-        shown += 1
-        causes.add(reason)
-        print(paint(f'   {icon} {r.name}', color))
+        state['shown'] += 1
+        state['causes'].add(reason)
+        print(paint(f'{indent}{icon} {r.name}', color))
         for line in r.detail.split('\n'):
             # Continuation lines already carry six spaces of their own.
-            print(('   ' if line.startswith('      ') else '      ') + line)
-    return ok
+            print(indent + ('' if line.startswith('      ') else '   ') + line)
 
 
 def check_files(groups, mods):
