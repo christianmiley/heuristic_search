@@ -22,12 +22,7 @@ On Windows, if `python` isn't found, try `py` instead. On Pickcode, open `run_al
 
 In the Dijkstra lab, your search spread out from the start in every direction, closest places first, until it reached the goal. It found the cheapest route every time. But it never used one obvious clue: **where the goal is**.
 
-If you're standing on a street corner in Manhattan and you need to get to 3rd Ave and 60th St, you don't check every block around you equally. You head roughly toward it. That rough sense of "how far do I still have to go?" is called a **heuristic**. In this lab you'll build two searches that use one:
-
-| Search | Chooses the next corner by | What you'll find out |
-|---|---|---|
-| **Greedy Best-First Search** | whichever corner *looks* closest to the goal | Is "just head toward it" fast? Is it always right? |
-| **A\*** | cost so far **plus** how far it looks | Can we keep the speed *and* get the cheapest route? |
+If you're standing on a street corner in Manhattan and you need to get to 3rd Ave and 60th St, you don't check every block around you equally. You head roughly toward it. That rough sense of "how far do I still have to go?" is called a **heuristic**. In this lab you'll build two searches that use one: Greedy Best-First Search and A* ("A star") search.
 
 ---
 
